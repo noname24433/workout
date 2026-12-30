@@ -1,75 +1,88 @@
 # Workout Plan
 
-### DAY 1 — PUSH (Chest Emphasis)
+Dumbbells, bands and bodyweight. 6 days a week.
 
-- **Dumbbell floor press** — 4x10
-- **Dumbbell chest fly (floor)** — 3x12
-- **Push-ups with band across back** — 3x max reps
-- **Dumbbell shoulder press** — 3x12
-- **Dumbbell lateral raise** — 3x15
-- **Band tricep pushdown** — 3x12
-- **Chair dips** — 3x12
+## Day 1: Push, chest focus
 
----
+| Exercise | Sets x reps | Rest | Main muscles |
+|---|---|---|---|
+| Dumbbell floor press | 4 x 8-12 | 90s | Mid and lower chest |
+| Deficit push-up | 3 x max | 90s | Mid and lower chest, Upper chest |
+| Low-to-high band fly | 3 x 12-15 | 60s | Upper chest |
+| Dumbbell lateral raise | 3 x 12-20 | 60s | Side delts |
+| Dumbbell overhead triceps extension | 3 x 10-15 | 60s | Long head of triceps |
+| Kneeling band crunch (abs) | 3 x 12-15 | 45s | Upper abs |
+| Reverse crunch (abs) | 2 x 12-15 | 45s | Lower abs |
 
-### DAY 2 — PULL (Back Width + Biceps)
+## Day 2: Pull, back width and biceps
 
-- **Dumbbell bent-over row** — 4x10
-- **Band lat pulldown (door anchor)** — 4x12
-- **Band seated row (band around feet)** — 3x12
-- **Band face pull** — 3x15
-- **Dumbbell bicep curl** — 3x12
-- **Dumbbell hammer curl** — 3x12
-- **Core:** Leg raises 3x15 + Plank 3x45s
+| Exercise | Sets x reps | Rest | Main muscles |
+|---|---|---|---|
+| Band lat pulldown | 4 x 10-15 | 90s | Lats |
+| Dumbbell bent-over row | 3 x 8-12 | 90s | Upper back, Lats |
+| Band straight-arm pulldown | 3 x 12-15 | 60s | Lats |
+| Band face pull | 3 x 15-20 | 60s | Rear delts |
+| Dumbbell curl with palm turn | 3 x 8-12 | 60s | Biceps |
+| Dumbbell hammer curl | 2 x 10-12 | 60s | Forearms, Biceps |
+| Bicycle crunch (abs) | 3 x 20 total | 45s | Obliques, Upper abs |
+| Band Pallof press (abs) | 2 x 12 each side | 30s | Obliques |
 
----
+## Day 3: Legs, heavy
 
-### DAY 3 — LEGS (Heavy)
+| Exercise | Sets x reps | Rest | Main muscles |
+|---|---|---|---|
+| Bulgarian split squat | 3 x 8-12 each leg | 90s | Quads, Glutes |
+| Dumbbell Romanian deadlift | 4 x 8-12 | 90s | Hamstrings, Glutes |
+| Heel-raised goblet squat | 3 x 10-15 | 90s | Quads |
+| Dumbbell hip thrust | 3 x 10-15 | 90s | Glutes |
+| Sliding leg curl | 3 x 6-12 | 60s | Hamstrings |
+| Single-leg calf raise | 4 x 12-20 each leg | 30s | Calves |
 
-- **Dumbbell goblet squat** — 4x12
-- **Dumbbell Romanian deadlift** — 4x10
-- **Dumbbell walking lunge** — 3x12 each leg
-- **Bulgarian split squat (foot on chair)** — 3x10 each leg
-- **Dumbbell glute bridge** — 3x15
-- **Calf raises** — 3x20
+## Day 4: Push, shoulder focus
 
----
+| Exercise | Sets x reps | Rest | Main muscles |
+|---|---|---|---|
+| Seated dumbbell shoulder press | 4 x 8-12 | 90s | Front delts, Side delts |
+| Feet-raised push-up | 3 x max | 90s | Upper chest |
+| Leaning lateral raise | 3 x 12-20 each side | 30s | Side delts |
+| Standing band chest fly | 3 x 12-15 | 60s | Mid and lower chest |
+| Band overhead triceps extension | 3 x 12-15 | 60s | Long head of triceps |
+| Lying leg raise (abs) | 3 x 10-15 | 45s | Lower abs |
+| Side plank hip dip (abs) | 2 x 12 each side | 30s | Obliques |
 
-### DAY 4 — PUSH (Shoulder Emphasis)
+## Day 5: Pull, back thickness and arms
 
-- **Dumbbell Arnold press** — 4x10
-- **Dumbbell floor press** — 3x12
-- **Dumbbell lateral raise** — 4x15
-- **Dumbbell front raise** — 3x12
-- **Band chest fly** — 3x12
-- **Dumbbell overhead tricep extension** — 3x12
-- **Core:** Russian twist (dumbbell) 3x20 + Plank 3x45s
+| Exercise | Sets x reps | Rest | Main muscles |
+|---|---|---|---|
+| Single-arm dumbbell row | 4 x 8-12 each side | 60s | Lats, Upper back |
+| Band seated row | 3 x 12-15 | 60s | Upper back, Mid traps |
+| Bent-over reverse fly | 3 x 12-20 | 60s | Rear delts |
+| Dumbbell concentration curl | 3 x 10-12 each side | 30s | Biceps |
+| Band reverse curl | 2 x 15-20 | 60s | Forearms |
+| Band wood chop (abs) | 3 x 12 each side | 30s | Obliques |
+| Long-lever plank (abs) | 2 x 20-40 sec | 45s | Upper abs, Lower abs |
 
----
+## Day 6: Abs only
 
-### DAY 5 — PULL (Back Thickness + Arms)
+| Exercise | Sets x reps | Rest | Main muscles |
+|---|---|---|---|
+| Sliding ab rollout | 3 x 6-10 | 60s | Upper abs, Lower abs |
+| Reverse crunch | 3 x 12-15 | 45s | Lower abs |
+| Kneeling band crunch | 3 x 12-15 | 45s | Upper abs |
+| Side plank hip dip | 3 x 12 each side | 30s | Obliques |
+| Dead bug | 2 x 10 each side | 45s | Lower abs |
+| Mountain climbers | 2 x 30-40 sec | 45s | Lower abs |
 
-- **Dumbbell single-arm row** — 4x12 each side
-- **Band lat pulldown** — 3x12
-- **Band pull-apart** — 3x15
-- **Dumbbell concentration curl** — 3x12
-- **Band hammer curl** — 3x15
-- **Band reverse curl** — 3x15
-- **Core:** Bicycle crunches 3x20 + Leg raises 3x15
+## Day 7: Rest
 
----
+Full rest. A walk is fine.
 
-### DAY 6 — LEGS (Light) + FULL CORE
+## How to run this plan
 
-- **Dumbbell sumo squat** — 3x15
-- **Dumbbell step-up (chair)** — 3x12 each leg
-- **Band squat** — 3x20
-- **Band lateral walk** — 3x15 each direction
-- **Band glute bridge** — 3x20
-- **Core circuit (2 rounds):** Plank 45s → Crunches 20 → Leg raises 15 → Mountain climbers 30s → Band pallof press 12 each side
-
----
-
-### DAY 7 — REST
-
-Full rest. A walk is fine, nothing structured.
+- **Warm up:** Spend 3-5 minutes moving, then do one light set of the first exercise.
+- **Effort:** Finish most sets feeling you could do 1-3 more clean reps. For the first two weeks, stop earlier and learn the movements.
+- **Progress:** When every set reaches the top of the rep range, add weight or a thicker band and start again at the bottom of the range. Write your numbers down.
+- **Rest between sets:** 90 seconds on the big lifts and 30-60 seconds on the rest.
+- **Short on time or tired:** Do the first 3 exercises plus one abs exercise.
+- **Sore abs:** Abs are trained 5 days a week here. If they are still sore, do one set of each and move on.
+- **Belly fat:** Ab training builds the muscle, but fat loss there depends mostly on food. If you are already slim, skip the hard diet: aim for about 1.6 g of protein per kg of body weight a day and eat enough to get stronger.
