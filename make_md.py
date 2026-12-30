@@ -19,6 +19,10 @@ for i, day in enumerate(plan["days"], 1):
         label = e["n"] + (" (abs)" if e.get("abs") and day["tab"] != "Abs" else "")
         muscles = ", ".join(names[m] for m in e["main"])
         out.append(f"| {label} | {e['s']} x {e['r']} | {e['rest']}s | {muscles} |")
+        if "alt" in e:
+            a = e["alt"]
+            muscles = ", ".join(names[m] for m in a["main"])
+            out.append(f"| or {a['n']} (needs a {a['kit'].lower()}) | {a['s']} x {a['r']} | {a['rest']}s | {muscles} |")
     out.append("")
 out += ["## How to run this plan", ""]
 out += [f"- **{title}:** {text}" for title, text in plan["rules"]]

@@ -47,12 +47,26 @@ li.x:last-child{border-bottom:1px solid var(--line)}
 .pick span span{font-size:14px;color:var(--dim)}
 .sets{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .sets small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
-.demo{border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600}
-.demo:hover{border-color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600}
+.btn:hover{border-color:var(--ink)}
 .open .pick strong{color:var(--main)}
 .more{padding:0 0 16px;font-size:15px;max-width:60ch}
 .more p{margin:0 0 6px}.more .why{color:var(--dim)}
-.rules{margin-top:40px;border-top:1px solid var(--line)}
+.swap{margin-top:8px}
+.pick .last{display:block;font-variant-numeric:tabular-nums}
+.pick .last:empty{display:none}
+.last b{color:var(--ink);font-weight:600}
+.log{margin:2px 0 14px}
+.in{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(var(--n),minmax(0,1fr));gap:8px;max-width:460px;margin-bottom:10px}
+.in label{font-size:13px;color:var(--dim)}
+.in input{display:block;width:100%;margin-top:3px;padding:9px 4px;font:inherit;font-size:16px;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.in input::placeholder{color:var(--dim);opacity:.7;font-size:14px}
+.log .hint{font-weight:600}
+.log ul{list-style:none;margin:0;padding:0;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.rules{border-top:1px solid var(--line)}
+.cols+.rules{margin-top:40px}
+.rules p{margin:0 0 12px;max-width:60ch}
+.rules .btn{margin:0 8px 14px 0}
 .rules summary{padding:14px 0;font-weight:600;cursor:pointer}
 .rules dl{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:10px 24px;margin:0;max-width:780px}
 .rules dt{font-weight:600}.rules dd{margin:0}
@@ -64,11 +78,12 @@ li.x:last-child{border-bottom:1px solid var(--line)}
 .map{top:0;z-index:2;background:var(--bg);margin:0 -16px 18px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
 .map svg{height:26vh;min-height:180px}
 .cap{min-height:0;margin-top:8px}.cap h2{font-size:15px}.key{font-size:13px;line-height:1.4}
+.cols:has(input:focus) .map{position:static}
 h1{font-size:24px}
 li.x{scroll-margin-top:calc(26vh + 130px)}
 .rules dl{display:block}.rules dd{margin:0 0 12px}
 }
-@media (max-width:420px){.demo{padding:9px 10px}.sets{font-size:14px;white-space:normal;max-width:88px}}
+@media (max-width:420px){.row .btn{padding:9px 10px}.sets{font-size:14px;white-space:normal;max-width:88px}}
 </style>
 </head>
 <body>
@@ -207,6 +222,11 @@ li.x{scroll-margin-top:calc(26vh + 130px)}
 <section class="list"></section>
 </main>
 <details class="rules"><summary>How to run this plan</summary><dl></dl></details>
+<details class="rules"><summary>Your log</summary>
+<p>Your numbers are saved only in this browser, so always log on the same device. Download a copy now and then in case the browser clears them. Load it to move to another device.</p>
+<button type="button" class="btn" id="save">Download log</button><button type="button" class="btn" id="load">Load log</button>
+<input type="file" id="file" accept=".json,application/json" aria-label="Workout log file" hidden>
+<p id="msg" role="status"></p></details>
 </div>
 <!-- The whole plan lives in this JSON block. After editing it, run make_md.py to rebuild workout_plan.md. -->
 <script type="application/json" id="plan">
@@ -218,18 +238,16 @@ li.x{scroll-margin-top:calc(26vh + 130px)}
 {"n":"Deficit push-up","kit":"Bodyweight","s":3,"r":"max","rest":90,"main":["chest_lo","chest_up"],"also":["delt_f","tri_lat","tri_long"],"how":"Hands on two steady stacks of books or hex dumbbells so your chest sinks below them. Stop 1-2 reps before failure. Do them from your knees if you get fewer than 6, and add a band across your back once you pass 15.","why":"Gives the deep chest stretch that the floor blocks in a floor press."},
 {"n":"Low-to-high band fly","kit":"Band","s":3,"r":"12-15","rest":60,"main":["chest_up"],"also":["delt_f"],"how":"Anchor the band low. Sweep your hands up and together to chin height with a slight elbow bend.","why":"Targets the upper chest and keeps tension at the top, where a floor fly goes slack."},
 {"n":"Dumbbell lateral raise","kit":"Dumbbells","s":3,"r":"12-20","rest":60,"main":["delt_s"],"also":["traps_up"],"how":"Lead with your elbows, stop at shoulder height and take 2-3 seconds to lower.","why":"Side delts add the most visible width to a slim frame."},
-{"n":"Dumbbell overhead triceps extension","kit":"Dumbbells","s":3,"r":"10-15","rest":60,"main":["tri_long"],"also":["tri_lat"],"how":"Hold one dumbbell overhead with both hands. Lower it behind your head until you feel a stretch, keeping your elbows pointed forward.","why":"Triceps grew more with arms overhead than with arms by the sides in a direct comparison."},
-{"n":"Kneeling band crunch","kit":"Band","abs":1,"s":3,"r":"12-15","rest":45,"main":["abs_up"],"also":["abs_lo","obliques"],"how":"Anchor the band at the top of a door and hold it beside your head. Curl your ribs towards your hips and keep your hips still.","why":"An ab exercise you can keep making heavier, like any other lift."},
-{"n":"Reverse crunch","kit":"Bodyweight","abs":1,"s":2,"r":"12-15","rest":45,"main":["abs_lo"],"also":["abs_up","obliques"],"how":"Curl your hips up off the floor towards your ribs, then lower slowly. Don't swing your legs.","why":"Moves the pelvis, so the lower abs do the work instead of the hip flexors."}]},
+{"n":"Dumbbell overhead triceps extension","kit":"Dumbbells","s":5,"r":"10-15","rest":60,"main":["tri_long"],"also":["tri_lat"],"how":"Hold one dumbbell overhead with both hands. Lower it behind your head until you feel a stretch, keeping your elbows pointed forward.","why":"Triceps grew more with arms overhead than with arms by the sides in a direct comparison."},
+{"n":"Kneeling band crunch","kit":"Band","abs":1,"s":3,"r":"12-15","rest":45,"main":["abs_up"],"also":["abs_lo","obliques"],"how":"Anchor the band at the top of a door and hold it beside your head. Curl your ribs towards your hips and keep your hips still.","why":"An ab exercise you can keep making heavier, like any other lift."}]},
 {"tab":"Pull","title":"Pull, back width and biceps","ex":[
-{"n":"Band lat pulldown","kit":"Band","s":4,"r":"10-15","rest":90,"main":["lats"],"also":["upback","biceps","delt_r"],"how":"Anchor the band high and kneel. Let your arms reach fully overhead, then drive your elbows down to your sides.","why":"The main width builder. It goes first while you are fresh."},
+{"n":"Band lat pulldown","kit":"Band","s":4,"r":"10-15","rest":90,"main":["lats"],"also":["upback","biceps","delt_r"],"how":"Anchor the band high and kneel. Let your arms reach fully overhead, then drive your elbows down to your sides.","why":"The main width builder. It goes first while you are fresh.","alt":{"ask":"Have a pull-up bar? Switch to pull-ups","n":"Band-assisted pull-up","kit":"Pull-up bar","s":4,"r":"5-10","rest":90,"main":["lats"],"also":["upback","biceps","delt_r"],"how":"Check the bar is fixed firmly and the band has no cracks. Loop the band over the bar and put one knee in it. Start from a full hang, pull until your chin clears the bar, then take 2-3 seconds to lower.","why":"Progress is easy to see: more reps, then a thinner band, then no band at all."}},
 {"n":"Dumbbell bent-over row","kit":"Dumbbells","s":3,"r":"8-12","rest":90,"main":["upback","lats"],"also":["traps_mid","delt_r","biceps","erectors"],"how":"Hinge until your chest is nearly parallel to the floor with a flat back. Pull to your lower ribs.","why":"Your heaviest two-arm pull."},
 {"n":"Band straight-arm pulldown","kit":"Band","s":3,"r":"12-15","rest":60,"main":["lats"],"also":["tri_long"],"how":"Anchor the band high and lean forward. Keep your arms almost straight and sweep your hands down to your thighs.","why":"Works the lats without your biceps giving out first."},
 {"n":"Band face pull","kit":"Band","s":3,"r":"15-20","rest":60,"main":["delt_r"],"also":["traps_mid","upback"],"how":"Anchor the band at face height. Pull towards your eyes, hands apart, elbows high.","why":"Builds the rear delts and balances all the pressing."},
-{"n":"Dumbbell curl with palm turn","kit":"Dumbbells","s":3,"r":"8-12","rest":60,"main":["biceps"],"also":["forearm"],"how":"Start with palms facing in and turn them up as you curl. Straighten your arms fully each rep.","why":"The biceps bend the elbow and turn the palm up, so this trains both jobs."},
-{"n":"Dumbbell hammer curl","kit":"Dumbbells","s":2,"r":"10-12","rest":60,"main":["forearm","biceps"],"also":[],"how":"Keep palms facing each other and elbows by your sides.","why":"Adds the muscle under the biceps and the top of the forearm, which makes arms look thicker."},
-{"n":"Bicycle crunch","kit":"Bodyweight","abs":1,"s":3,"r":"20 total","rest":45,"main":["obliques","abs_up"],"also":["abs_lo"],"how":"Bring your shoulder towards the opposite knee, not just your elbow. Go slowly.","why":"Trains the front abs and obliques in one move."},
-{"n":"Band Pallof press","kit":"Band","abs":1,"side":1,"s":2,"r":"12 each side","rest":30,"main":["obliques"],"also":["abs_up","abs_lo"],"how":"Stand side-on to the anchor. Press the band straight out, hold for 2 seconds and don't let it turn you.","why":"Trains your trunk to resist twisting, which carries over to rows and presses."}]},
+{"n":"Dumbbell curl with palm turn","kit":"Dumbbells","s":4,"r":"8-12","rest":60,"main":["biceps"],"also":["forearm"],"how":"Start with palms facing in and turn them up as you curl. Straighten your arms fully each rep.","why":"The biceps bend the elbow and turn the palm up, so this trains both jobs."},
+{"n":"Dumbbell hammer curl","kit":"Dumbbells","s":3,"r":"10-12","rest":60,"main":["forearm","biceps"],"also":[],"how":"Keep palms facing each other and elbows by your sides.","why":"Adds the muscle under the biceps and the top of the forearm, which makes arms look thicker."},
+{"n":"Bicycle crunch","kit":"Bodyweight","abs":1,"s":3,"r":"20 total","rest":45,"main":["obliques","abs_up"],"also":["abs_lo"],"how":"Bring your shoulder towards the opposite knee, not just your elbow. Go slowly.","why":"Trains the front abs and obliques in one move."}]},
 {"tab":"Legs","title":"Legs, heavy","ex":[
 {"n":"Bulgarian split squat","kit":"Dumbbells","side":1,"s":3,"r":"8-12 each leg","rest":90,"main":["quads","glute"],"also":["adductors","glute_med","hams"],"how":"Rest your back foot on a chair set against a wall. Drop straight down until your front thigh is at least level with the floor.","why":"One leg takes most of the load, so light dumbbells still feel heavy."},
 {"n":"Dumbbell Romanian deadlift","kit":"Dumbbells","s":4,"r":"8-12","rest":90,"main":["hams","glute"],"also":["erectors","adductors","forearm"],"how":"Push your hips back with soft knees and slide the weights down your legs until your hamstrings are tight. Keep your back flat.","why":"Loads the hamstrings and glutes while they are stretched."},
@@ -242,33 +260,35 @@ li.x{scroll-margin-top:calc(26vh + 130px)}
 {"n":"Feet-raised push-up","kit":"Bodyweight","s":3,"r":"max","rest":90,"main":["chest_up"],"also":["chest_lo","delt_f","tri_lat","tri_long"],"how":"Put your feet on a chair and keep your body straight. Stop 1-2 reps before failure. Use a lower step if you get fewer than 6.","why":"Works like an incline press and gives your chest a second session each week."},
 {"n":"Leaning lateral raise","kit":"Dumbbells","side":1,"s":3,"r":"12-20 each side","rest":30,"main":["delt_s"],"also":["traps_up"],"how":"Hold a door frame, lean away and raise the dumbbell with your free arm to shoulder height.","why":"Leaning keeps the side delt working through more of the lift than standing upright."},
 {"n":"Standing band chest fly","kit":"Band","s":3,"r":"12-15","rest":60,"main":["chest_lo"],"also":["delt_f","chest_up"],"how":"Anchor the band at chest height. Bring your hands together in a wide arc and squeeze for a second.","why":"Adds chest work without tiring your triceps."},
-{"n":"Band overhead triceps extension","kit":"Band","s":3,"r":"12-15","rest":60,"main":["tri_long"],"also":["tri_lat"],"how":"Anchor the band behind you and face away from it. Start with hands behind your head and straighten your arms.","why":"Same overhead position as Day 1, but the band is hardest at the top."},
-{"n":"Lying leg raise","kit":"Bodyweight","abs":1,"s":3,"r":"10-15","rest":45,"main":["abs_lo"],"also":["abs_up","obliques"],"how":"Press your lower back into the floor and lower your legs only as far as you can keep it there. Bend your knees if it lifts.","why":"Makes the lower abs hold your pelvis still against a long lever."},
-{"n":"Side plank hip dip","kit":"Bodyweight","abs":1,"side":1,"s":2,"r":"12 each side","rest":30,"main":["obliques"],"also":["glute_med","abs_up"],"how":"From a side plank, lower your hip to just above the floor, then lift it as high as you can.","why":"Works the obliques through a full range instead of just holding."}]},
+{"n":"Band overhead triceps extension","kit":"Band","s":5,"r":"12-15","rest":60,"main":["tri_long"],"also":["tri_lat"],"how":"Anchor the band behind you and face away from it. Start with hands behind your head and straighten your arms.","why":"Same overhead position as Day 1, but the band is hardest at the top."},
+{"n":"Lying leg raise","kit":"Bodyweight","abs":1,"s":3,"r":"10-15","rest":45,"main":["abs_lo"],"also":["abs_up","obliques"],"how":"Press your lower back into the floor and lower your legs only as far as you can keep it there. Bend your knees if it lifts.","why":"Makes the lower abs hold your pelvis still against a long lever."}]},
 {"tab":"Pull","title":"Pull, back thickness and arms","ex":[
 {"n":"Single-arm dumbbell row","kit":"Dumbbells","side":1,"s":4,"r":"8-12 each side","rest":60,"main":["lats","upback"],"also":["traps_mid","delt_r","biceps"],"how":"Brace one hand on a chair. Let the weight stretch your shoulder forward, then pull your elbow to your hip.","why":"The support takes your lower back out of it, so you can row heavier."},
 {"n":"Band seated row","kit":"Band","s":3,"r":"12-15","rest":60,"main":["upback","traps_mid"],"also":["lats","delt_r","biceps"],"how":"Loop the band around your feet and sit tall. Squeeze your shoulder blades together for a second each rep.","why":"The band is hardest at the squeeze, which is where the mid back works."},
 {"n":"Bent-over reverse fly","kit":"Dumbbells","s":3,"r":"12-20","rest":60,"main":["delt_r"],"also":["traps_mid","upback"],"how":"Hinge forward with light weights and raise your arms out wide. Think of reaching, not lifting.","why":"Direct rear delt work, and easier to progress than a band pull-apart."},
-{"n":"Dumbbell concentration curl","kit":"Dumbbells","side":1,"s":3,"r":"10-12 each side","rest":30,"main":["biceps"],"also":["forearm"],"how":"Brace your elbow against your inner thigh and lower all the way down.","why":"The brace stops swinging, so the biceps do all the work."},
-{"n":"Band reverse curl","kit":"Band","s":2,"r":"15-20","rest":60,"main":["forearm"],"also":["biceps"],"how":"Stand on the band with palms facing down. Keep your wrists straight.","why":"Fills out the forearms, which most curls barely train."},
-{"n":"Band wood chop","kit":"Band","abs":1,"side":1,"s":3,"r":"12 each side","rest":30,"main":["obliques"],"also":["abs_up","abs_lo"],"how":"Anchor the band high to one side. Pull it down across your body by turning your ribs, not just your arms.","why":"A rotation exercise you can load, without the bent-back position of a Russian twist."},
-{"n":"Long-lever plank","kit":"Bodyweight","abs":1,"s":2,"r":"20-40 sec","rest":45,"main":["abs_up","abs_lo"],"also":["obliques"],"how":"Set your elbows a little ahead of your shoulders. Squeeze your glutes and tuck your hips.","why":"Much harder than a normal plank, so shorter holds are enough."}]},
-{"tab":"Abs","title":"Abs only","ex":[
+{"n":"Dumbbell concentration curl","kit":"Dumbbells","side":1,"s":4,"r":"10-12 each side","rest":30,"main":["biceps"],"also":["forearm"],"how":"Brace your elbow against your inner thigh and lower all the way down.","why":"The brace stops swinging, so the biceps do all the work."},
+{"n":"Band reverse curl","kit":"Band","s":3,"r":"15-20","rest":60,"main":["forearm"],"also":["biceps"],"how":"Stand on the band with palms facing down. Keep your wrists straight.","why":"Fills out the forearms, which most curls barely train."},
+{"n":"Band wood chop","kit":"Band","abs":1,"side":1,"s":3,"r":"12 each side","rest":30,"main":["obliques"],"also":["abs_up","abs_lo"],"how":"Anchor the band high to one side. Pull it down across your body by turning your ribs, not just your arms.","why":"A rotation exercise you can load, without the bent-back position of a Russian twist."}]},
+{"tab":"Legs","title":"Legs, lighter, plus abs","ex":[
+{"n":"Dumbbell reverse lunge","kit":"Dumbbells","side":1,"s":3,"r":"10-15 each leg","rest":60,"main":["quads","glute"],"also":["adductors","glute_med","hams"],"how":"Step back and lower until your back knee almost touches the floor, then push through your front foot to stand. Finish one leg before you switch.","why":"Stepping back is easier to balance than stepping forward, and usually kinder to the knees."},
+{"n":"Heel-raised goblet squat","kit":"Dumbbells","s":3,"r":"10-15","rest":90,"main":["quads"],"also":["glute","adductors"],"how":"Put your heels on a thick book or a small plate. Hold one dumbbell at your chest and sit as deep as you can control.","why":"Your second quad session of the week, so your legs keep up with your upper body."},
+{"n":"Sliding leg curl","kit":"Bodyweight","s":3,"r":"6-12","rest":60,"main":["hams"],"also":["glute","calves"],"how":"Lie on your back with your heels on a towel on a smooth floor. Lift your hips, slide your feet out slowly, then pull them back. Too hard? Only do the slide out.","why":"Trains the hamstrings by bending the knee, which deadlifts miss. Part of the muscle only works that way."},
+{"n":"Single-leg calf raise","kit":"Dumbbells","side":1,"s":3,"r":"12-20 each leg","rest":30,"main":["calves"],"also":["soleus"],"how":"Stand on the edge of a step with your knee straight. Drop your heel for a full stretch and pause at the top.","why":"Straight-knee raises grew the main calf muscle far more than seated ones in a 12-week study."},
 {"n":"Sliding ab rollout","kit":"Bodyweight","abs":1,"s":3,"r":"6-10","rest":60,"main":["abs_up","abs_lo"],"also":["obliques","lats"],"how":"Kneel with your hands on a towel on a smooth floor. Slide forward only as far as your lower back stays flat, then pull back.","why":"Rollouts ranked among the top ab exercises in a muscle activity study. It is the hardest one here, so it goes first."},
-{"n":"Reverse crunch","kit":"Bodyweight","abs":1,"s":3,"r":"12-15","rest":45,"main":["abs_lo"],"also":["abs_up","obliques"],"how":"Curl your hips up off the floor towards your ribs, then lower slowly. Hold a light dumbbell between your feet when 15 is easy.","why":"The main lower ab builder."},
-{"n":"Kneeling band crunch","kit":"Band","abs":1,"s":3,"r":"12-15","rest":45,"main":["abs_up"],"also":["abs_lo","obliques"],"how":"Curl your ribs towards your hips and keep your hips still. Step away from the door to make it harder.","why":"The main upper ab builder, and simple to progress."},
-{"n":"Side plank hip dip","kit":"Bodyweight","abs":1,"side":1,"s":3,"r":"12 each side","rest":30,"main":["obliques"],"also":["glute_med","abs_up"],"how":"Lower your hip to just above the floor, then lift it as high as you can.","why":"Direct oblique work."},
-{"n":"Dead bug","kit":"Bodyweight","abs":1,"s":2,"r":"10 each side","rest":45,"main":["abs_lo"],"also":["abs_up","obliques"],"how":"Lie on your back and lower the opposite arm and leg slowly. Keep your lower back on the floor and breathe out as you reach.","why":"Teaches the control that makes the other exercises work."},
-{"n":"Mountain climbers","kit":"Bodyweight","abs":1,"s":2,"r":"30-40 sec","rest":45,"main":["abs_lo"],"also":["obliques","delt_f","quads"],"how":"Keep your hips low and drive your knees to your chest.","why":"A short finisher that raises your heart rate."}]},
+{"n":"Reverse crunch","kit":"Bodyweight","abs":1,"s":3,"r":"12-15","rest":45,"main":["abs_lo"],"also":["abs_up","obliques"],"how":"Curl your hips up off the floor towards your ribs, then lower slowly. Hold a light dumbbell between your feet when 15 is easy.","why":"The main lower ab builder."}]},
 {"tab":"Rest","title":"Rest","ex":[]}
 ],
 "rules":[
 ["Warm up","Spend 3-5 minutes moving, then do one light set of the first exercise."],
 ["Effort","Finish most sets feeling you could do 1-3 more clean reps. For the first two weeks, stop earlier and learn the movements."],
-["Progress","When every set reaches the top of the rep range, add weight or a thicker band and start again at the bottom of the range. Write your numbers down."],
+["Progress","When every set reaches the top of the rep range, add weight or a thicker band and start again at the bottom of the range. Open an exercise to log your sets. It shows your last sessions and tells you when to go up."],
+["Stuck on a lift","If it hasn't improved in 3 sessions, drop the weight by about 10% or use a thinner band, then build back up. If several lifts stall at once, take an easy week and check your food and sleep."],
+["Dumbbells too light","When your heaviest pair is easy at the top of the range, take 3-4 seconds to lower, pause for 2 seconds at the bottom and work up to 25 reps. Do hip thrusts and Romanian deadlifts on one leg."],
+["Easy week","Every 8 weeks, or when you feel run down, do half the sets for one week at your normal weights. Then go back to the full plan."],
 ["Rest between sets","90 seconds on the big lifts and 30-60 seconds on the rest."],
 ["Short on time or tired","Do the first 3 exercises plus one abs exercise."],
-["Sore abs","Abs are trained 5 days a week here. If they are still sore, do one set of each and move on."],
+["Sore abs","Abs are trained on 5 days here, mostly one exercise at a time. If they are still sore, do one set and move on."],
+["Pull-up bar","You don't need one, but it is the best thing to add. Once you have it, open Band lat pulldown on Day 2 and switch to pull-ups."],
 ["Belly fat","Ab training builds the muscle, but fat loss there depends mostly on food. If you are already slim, skip the hard diet: aim for about 1.6 g of protein per kg of body weight a day and eat enough to get stronger."]
 ]}
 </script>
@@ -276,22 +296,66 @@ li.x{scroll-margin-top:calc(26vh + 130px)}
 const P=JSON.parse(document.getElementById('plan').textContent);
 const $=s=>document.querySelector(s),names=ids=>ids.map(m=>P.muscles[m]).join(', ');
 const uniq=a=>[...new Set(a)];
-let day=0,sel=-1;
-try{day=Math.min(6,Math.max(0,+localStorage.getItem('workout-day')||0))}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+
+// workout-log: {"Exercise name":[{d:"2026-12-30",w:"12.5",r:[10,10,9]}]}, oldest first. It never leaves this browser.
+// workout-swap: names of exercises replaced by their "alt".
+let day=Math.min(6,Math.max(0,+read('workout-day',0)||0)),sel=-1,ex=[],shown='';
+let log=read('workout-log',{}),swaps=read('workout-swap',[]);
+
+// The day changes at 4am, so a late session stays in one piece.
+function today(){
+  const t=new Date(Date.now()-4*36e5),p=n=>String(n).padStart(2,'0');
+  return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
+}
+const when=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const range=e=>{const m=(e.r.match(/\d+/g)||[]).map(Number);return [m[0],m[m.length-1]]};
+const filled=x=>x.r.filter(Boolean).length;
+const isTop=(e,x)=>{const hi=range(e)[1];return !!hi&&filled(x)>=Math.min(3,e.s)&&x.r.every(v=>!v||v>=hi)};
+function past(e){
+  const t=today(),h=log[e.n]||[];
+  return {now:h.find(x=>x.d===t),old:h.filter(x=>x.d<t)};
+}
+function line(e,x){
+  const r=x.r.filter(Boolean).join(', ');
+  return x.w?`${x.w}${e.kit==='Dumbbells'?' kg':''} × ${r}`:`${r} ${/sec/.test(e.r)?'sec':'reps'}`;
+}
+function last(e){
+  const {now,old}=past(e),x=now||old[old.length-1];
+  return x?`${now?'Today':'Last'}: ${esc(line(e,x))}${!now&&isTop(e,x)?' <b>Go up</b>':''}`:'';
+}
+function hint(e){
+  const {now,old}=past(e),done=now&&filled(now)>=e.s,x=done?now:old[old.length-1],[lo,hi]=range(e),k=e.kit;
+  if(!x)return {Dumbbells:'First time: pick a weight where each set ends with 1-3 good reps to spare.',Bodyweight:'First time: stop each set with 1-3 good reps to spare.'}[k]||'First time: pick a band where each set ends with 1-3 good reps to spare.';
+  const say=s=>done?'Next time: '+s:s[0].toUpperCase()+s.slice(1);
+  if(!hi)return say(`beat ${x.r.reduce((a,b)=>a+b,0)} reps in total.`);
+  if(isTop(e,x))return say({Dumbbells:`go up in weight and start again at ${lo} reps.`,Band:'use a thicker band or stretch it further.',Bodyweight:'make it harder. Slow down, add a pause or hold a light dumbbell.'}[k]||'use a thinner band, or no band.');
+  return say(`${{Dumbbells:x.w?`stay at ${x.w} kg`:'same weight',Bodyweight:'keep going'}[k]||'same band'} until every set reaches ${hi}.`);
+}
+function form(e){
+  const {now,old}=past(e),prev=old[old.length-1],x=now||{w:prev?prev.w:'',r:[]};
+  const box=(label,attr,v,ph)=>`<label>${label}<input ${attr} autocomplete="off" value="${esc(v||'')}" placeholder="${esc(ph||'')}"></label>`;
+  return `<div class="log"><div class="in" style="--n:${e.s}">${box({Dumbbells:'kg',Bodyweight:'Added'}[e.kit]||'Band',e.kit==='Dumbbells'?'inputmode="decimal"':'',x.w,e.kit==='Bodyweight'?'none':'')}
+  ${Array.from({length:e.s},(_,i)=>box('Set '+(i+1),'inputmode="numeric"',x.r[i],prev&&prev.r[i]||(/sec/.test(e.r)?'sec':'reps'))).join('')}</div>
+  <p class="hint">${esc(hint(e))}</p>
+  ${old.length?`<ul>${old.slice(-3).reverse().map(o=>`<li>${when(o.d)}: ${esc(line(e,o))}</li>`).join('')}</ul>`:''}</div>`;
+}
 
 function minutes(ex){
   const sec=ex.reduce((t,e)=>t+e.s*((e.side?75:40)+e.rest),300);
   return Math.round(sec/300)*5;
 }
 function paint(){
-  const d=P.days[day],e=d.ex[sel];
-  const main=e?e.main:uniq(d.ex.flatMap(x=>x.main));
-  const also=e?e.also:uniq(d.ex.flatMap(x=>x.also)).filter(m=>!main.includes(m));
+  const e=ex[sel];
+  const main=e?e.main:uniq(ex.flatMap(x=>x.main));
+  const also=e?e.also:uniq(ex.flatMap(x=>x.also)).filter(m=>!main.includes(m));
   document.querySelectorAll('[data-m]').forEach(p=>{
     p.classList.toggle('main',main.includes(p.dataset.m));
     p.classList.toggle('also',also.includes(p.dataset.m));
   });
-  $('.cap').innerHTML=d.ex.length?`<div class="top"><h2>${e?e.n:'Muscles trained on Day '+(day+1)}</h2>${e?'<button type="button" id="all">Show whole day</button>':''}</div>
+  $('.cap').innerHTML=ex.length?`<div class="top"><h2>${e?e.n:'Muscles trained on Day '+(day+1)}</h2>${e?'<button type="button" id="all">Show whole day</button>':''}</div>
     <p class="key"><i class="m"></i><b>Main:</b> ${names(main)}</p>
     ${also.length?`<p class="key"><i class="a"></i><b>Also working:</b> ${names(also)}</p>`:''}`:'<h2>Nothing to train today</h2>';
   document.querySelectorAll('li.x').forEach(li=>{
@@ -303,20 +367,22 @@ function paint(){
 }
 function row(e,i){
   const q=encodeURIComponent(e.n+' exercise form');
+  const swap=e.alt?e.alt.ask:e.base?'Switch back to '+e.base[0].toLowerCase()+e.base.slice(1):'';
   return `<li class="x" data-i="${i}"><div class="row">
-  <button type="button" class="pick" aria-expanded="false"><span><strong>${e.n}</strong><span>${names(e.main)}</span></span>
+  <button type="button" class="pick" aria-expanded="false"><span><strong>${e.n}</strong><span>${names(e.main)}</span><span class="last">${last(e)}</span></span>
   <span class="sets">${e.s} × ${e.r}<small>${e.kit}</small></span></button>
-  <a class="demo" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener" aria-label="Demo of ${e.n}">Demo</a></div>
-  <div class="more" hidden><p>${e.how}</p><p class="why">${e.why}</p></div></li>`;
+  <a class="btn" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener" aria-label="Demo of ${e.n}">Demo</a></div>
+  <div class="more" hidden>${form(e)}<p>${e.how}</p><p class="why">${e.why}</p>${swap?`<button type="button" class="btn swap">${swap}</button>`:''}</div></li>`;
 }
 function show(n){
-  day=n;sel=-1;
-  try{localStorage.setItem('workout-day',n)}catch(e){}
+  day=n;sel=-1;shown=today();
+  write('workout-day',n);
   document.querySelectorAll('.days button').forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});
-  const d=P.days[n],ex=d.ex.map((e,i)=>[e,i]),lift=ex.filter(([e])=>!e.abs),abs=ex.filter(([e])=>e.abs);
+  ex=P.days[n].ex.map(e=>e.alt&&swaps.includes(e.n)?{...e.alt,base:e.n}:e);
+  const all=ex.map((e,i)=>[e,i]),lift=all.filter(([e])=>!e.abs),abs=all.filter(([e])=>e.abs);
   const ol=a=>`<ol>${a.map(([e,i])=>row(e,i)).join('')}</ol>`;
-  $('.list').innerHTML=`<h1>${d.title}</h1>`+(ex.length?
-    `<p class="meta">${ex.length} exercises, ${d.ex.reduce((t,e)=>t+e.s,0)} sets, about ${minutes(d.ex)} minutes</p>`+
+  $('.list').innerHTML=`<h1>${P.days[n].title}</h1>`+(ex.length?
+    `<p class="meta">${ex.length} exercises, ${ex.reduce((t,e)=>t+e.s,0)} sets, about ${minutes(ex)} minutes</p>`+
     (lift.length?ol(lift)+(abs.length?'<h2 class="sub">Abs</h2>'+ol(abs):''):ol(abs))
     :'<p class="meta">Muscle is built while you recover. A walk is fine, nothing structured.</p>');
   paint();
@@ -325,8 +391,55 @@ $('.days').innerHTML=P.days.map((d,i)=>`<button type="button" role="tab">Day ${i
 $('.rules dl').innerHTML=P.rules.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('');
 $('.days').onclick=e=>{const b=e.target.closest('button');if(b)show([...b.parentNode.children].indexOf(b))};
 $('.days').onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){show((day+s+7)%7);$('.days').children[day].focus()}};
-$('.list').onclick=e=>{const b=e.target.closest('.pick');if(!b)return;const i=+b.closest('li').dataset.i;sel=sel===i?-1:i;paint()};
+$('.list').onclick=e=>{
+  if(e.target.closest('.swap')){
+    const i=sel,n=ex[i].base||ex[i].n;
+    swaps=swaps.includes(n)?swaps.filter(x=>x!==n):[...swaps,n];
+    write('workout-swap',swaps);show(day);sel=i;paint();$('.open .swap').focus();return;
+  }
+  const b=e.target.closest('.pick');if(!b)return;const i=+b.closest('li').dataset.i;sel=sel===i?-1:i;paint()};
 $('.cap').onclick=e=>{if(e.target.id==='all'){sel=-1;paint()}};
+
+// Saves on every keystroke. Clearing all the sets removes today's entry.
+$('.list').oninput=v=>{
+  const li=v.target.closest('li.x'),e=ex[+li.dataset.i],t=today();
+  const [w,...r]=[...li.querySelectorAll('.log input')].map(n=>n.value.trim());
+  const x={d:t,w,r:r.map(n=>parseInt(n,10)||0)};
+  log=read('workout-log',log);
+  const h=(log[e.n]||[]).filter(o=>o.d!==t).concat(filled(x)?x:[]).sort((a,b)=>a.d<b.d?-1:1);
+  if(h.length)log[e.n]=h;else delete log[e.n];
+  const ok=write('workout-log',log);
+  li.querySelector('.last').innerHTML=last(e);
+  li.querySelector('.hint').textContent=ok?hint(e):'This browser is not letting the page save, so these numbers will be lost when you close it.';
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&shown!==today()){log=read('workout-log',log);show(day)}});
+
+$('#save').onclick=()=>{
+  if(!Object.keys(log).length){$('#msg').textContent='Nothing logged yet.';return}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(log,null,1)],{type:'application/json'}));
+  a.download=`workout-log-${today()}.json`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $('#msg').textContent='Log downloaded.';
+};
+$('#load').onclick=()=>$('#file').click();
+// Only adds days that are missing here, so loading an old copy can't overwrite newer numbers.
+$('#file').onchange=async v=>{
+  const f=v.target.files[0];if(!f)return;
+  let msg;
+  try{
+    const next=read('workout-log',{});let n=0;
+    for(const [k,list] of Object.entries(JSON.parse(await f.text())))for(const x of list){
+      if(!/^\d{4}-\d\d-\d\d$/.test(x.d)||!Array.isArray(x.r))throw 0;
+      const h=next[k]||(next[k]=[]);
+      if(h.some(o=>o.d===x.d))continue;
+      h.push({d:x.d,w:String(x.w??''),r:x.r.map(r=>parseInt(r,10)||0)});h.sort((a,b)=>a.d<b.d?-1:1);n++;
+    }
+    if(write('workout-log',next)){log=next;show(day);msg=n?`Added ${n} ${n===1?'entry':'entries'}.`:'Everything in that file is already here.'}
+    else msg='This browser is not letting the page save.';
+  }catch(e){msg='That file is not a workout log. Nothing was changed.'}
+  $('#msg').textContent=msg;v.target.value='';
+};
 show(day);
 </script>
 </body>
