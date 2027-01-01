@@ -41,7 +41,7 @@ Dumbbells, bands and bodyweight. 6 days a week.
 
 | Exercise | Sets x reps | Rest | Main muscles |
 |---|---|---|---|
-| Seated dumbbell shoulder press | 4 x 8-12 | 90s | Front delts, Side delts |
+| Standing dumbbell shoulder press | 4 x 8-12 | 90s | Front delts, Side delts |
 | Feet-raised push-up | 3 x max | 90s | Upper chest |
 | Leaning lateral raise | 3 x 12-20 each side | 30s | Side delts |
 | Standing band chest fly | 3 x 12-15 | 60s | Mid and lower chest |
