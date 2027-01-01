@@ -42,10 +42,10 @@ Dumbbells, bands and bodyweight. 6 days a week.
 | Exercise | Sets x reps | Rest | Main muscles |
 |---|---|---|---|
 | Standing dumbbell shoulder press | 4 x 8-12 | 90s | Front delts, Side delts |
-| Feet-raised push-up | 3 x max | 90s | Upper chest |
+| Standing incline band press | 3 x 10-15 | 90s | Upper chest |
 | Leaning lateral raise | 3 x 12-20 each side | 30s | Side delts |
 | Standing band chest fly | 3 x 12-15 | 60s | Mid and lower chest |
-| Band overhead triceps extension | 5 x 12-15 | 60s | Long head of triceps |
+| Dumbbell overhead triceps extension | 5 x 10-15 | 60s | Long head of triceps |
 | Lying leg raise (abs) | 3 x 10-15 | 45s | Lower abs |
 
 ## Day 5: Pull, back thickness and arms
