@@ -57,7 +57,7 @@ Dumbbells, bands and bodyweight. 6 days a week.
 | Bent-over reverse fly | 3 x 12-20 | 60s | Rear delts |
 | Dumbbell concentration curl | 4 x 10-12 each side | 30s | Biceps |
 | Band reverse curl | 3 x 15-20 | 60s | Forearms |
-| Band wood chop (abs) | 3 x 12 each side | 30s | Obliques |
+| Dumbbell side bend (abs) | 3 x 12-15 each side | 30s | Obliques |
 
 ## Day 6: Legs, lighter, plus abs
 
